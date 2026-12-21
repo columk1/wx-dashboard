@@ -44,7 +44,9 @@ export default defineConfig({
 						enabled: true,
 						headless: true,
 						instances: [{ browser: 'chromium' }],
-						provider: playwright(),
+						provider: playwright({
+							contextOptions: { timezoneId: 'Europe/Dublin' },
+						}),
 						screenshotDirectory: 'test-results/vitest',
 					},
 					include: ['app/**/*.browser.test.tsx'],
