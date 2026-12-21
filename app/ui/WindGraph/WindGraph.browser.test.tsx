@@ -14,10 +14,7 @@ test('forecast visibility extends and restores the rendered time range', async (
 		{ time: baseTime + 37 * 60 * 1_000, predicted: 14, dir: 230 },
 		{ time: baseTime + 97 * 60 * 1_000, predicted: 15, dir: 271 },
 	]
-	const latestForecastTime = forecast.at(-1)?.time ?? 0
-	const extendedTick = new Date(
-		latestForecastTime - 60 * 60 * 1_000,
-	).toLocaleString('en-US', { hour: 'numeric', hour12: true })
+	const extendedTick = '6 PM'
 
 	localStorage.setItem(
 		'wx-dashboard:preferences:v1',
@@ -32,6 +29,10 @@ test('forecast visibility extends and restores the rendered time range', async (
 	})
 
 	await expect.element(showForecast).toHaveAttribute('aria-pressed', 'false')
+	await expect.element(screen.getByText('5 PM', { exact: true })).toBeVisible()
+	await expect
+		.element(screen.getByText('05:23 PM', { exact: true }))
+		.toBeVisible()
 	await expect.element(screen.getByText(extendedTick)).not.toBeInTheDocument()
 
 	await showForecast.click()

@@ -246,6 +246,7 @@ const WindGraph = ({
 						]}
 						labelFormatter={(label) =>
 							new Date(label).toLocaleTimeString('en-US', {
+								timeZone: 'America/Vancouver',
 								hour: '2-digit',
 								minute: '2-digit',
 							})
@@ -287,6 +288,7 @@ const WindGraph = ({
 						scale="time"
 						tickFormatter={(time) =>
 							new Date(time).toLocaleString('en-US', {
+								timeZone: 'America/Vancouver',
 								hour: 'numeric',
 								hour12: true,
 							})
